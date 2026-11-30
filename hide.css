@@ -1,0 +1,68 @@
+/* ============================================
+ * 1. サムネイル上の再生時間・視聴済みバー
+ * ============================================ */
+
+/* 旧UI: サムネ右下の「12:34」 */
+ytd-thumbnail-overlay-time-status-renderer,
+/* 新UI (lockup): サムネ上のバッジ類 */
+yt-thumbnail-overlay-badge-view-model,
+yt-thumbnail-bottom-overlay-view-model,
+.yt-thumbnail-overlay-badge-view-model,
+/* 途中まで見た動画の赤い進捗バー（長さの比率がわかるため） */
+ytd-thumbnail-overlay-resume-playback-renderer,
+yt-thumbnail-overlay-progress-bar-view-model,
+/* ホバー時の「キーを押し続けて再生」等と一緒に出る時間表示 */
+#time-status,
+/* モバイル版 */
+ytm-thumbnail-overlay-time-status-renderer,
+.thumbnail-overlay-time-status-renderer,
+ytm-thumbnail-overlay-resume-playback-renderer {
+  display: none !important;
+}
+
+/* ============================================
+ * 2. プレーヤーの現在時刻・総時間・シークバー
+ * ============================================ */
+
+/* 「1:23 / 12:34」表示 */
+.ytp-time-display,
+.ytp-time-wrapper,
+.ytp-time-current,
+.ytp-time-duration,
+.ytp-time-separator,
+/* シークバー（位置から残り時間が推測できるため） */
+.ytp-progress-bar-container,
+.ytp-chrome-bottom .ytp-progress-bar,
+/* シークバーのホバー時ツールチップ・プレビュー */
+.ytp-tooltip,
+/* 埋め込み・ミニプレーヤー */
+.ytp-miniplayer-scrim .ytp-progress-bar-container,
+/* モバイル版プレーヤー */
+.ytm-time-display,
+.player-controls-bottom .time-display,
+ytm-progress-bar,
+.ytProgressBarLineHost,
+/* Shorts のシークバー */
+.ytPlayerProgressBarHost,
+#scrubber,
+ytd-reel-video-renderer .progress-bar {
+  display: none !important;
+}
+
+/* ============================================
+ * 3. コメント欄
+ * ============================================ */
+
+/* 通常動画のコメント欄 */
+ytd-comments,
+#comments,
+ytd-item-section-renderer[section-identifier="comment-item-section"],
+/* Shorts のコメントボタンとパネル */
+#comments-button,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],
+/* モバイル版 */
+ytm-comment-section-renderer,
+ytm-comments-entry-point-header-renderer,
+ytm-item-section-renderer[section-identifier="comments-entry-point"] {
+  display: none !important;
+}

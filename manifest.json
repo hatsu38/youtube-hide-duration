@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 再生時間・コメント非表示",
+  "version": "1.0.0",
+  "description": "YouTube のサムネイルとプレーヤーから再生時間を隠し、コメント欄も非表示にします。",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "css": ["hide.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
