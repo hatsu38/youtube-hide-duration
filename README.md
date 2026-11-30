@@ -45,7 +45,7 @@ PC 版（www.youtube.com）とモバイル版（m.youtube.com）の両方が対�
 | `hide.css` | 隠す要素のセレクタ。`<html>` のクラスで効き方が切り替わる |
 | `content.js` | 設定を読み、`<html>` に `yhd-hide-duration` / `yhd-hide-comments` を付け外しする |
 | `settings.js` | 設定の既定値とクラス名の対応（content.js と popup.js で共有） |
-| `popup.html` / `popup.js` / `popup.css` | 切り替え用のポップアップ |
+| `popup.html` / `popup.js` | 切り替え用のポップアップ（オプション画面も兼ねる） |
 | `icons/build.sh` | ロゴと各サイズのアイコンを生成する（ImageMagick が必要） |
 
 ## 注意点
