@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube 再生時間・コメント非表示</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" width="28" height="28" />
+      <h1>Hide Duration</h1>
+    </header>
+
+    <label class="toggle">
+      <span class="toggle-text">
+        <span class="toggle-title">再生時間を隠す</span>
+        <span class="toggle-note">サムネ・プレーヤー・シークバー</span>
+      </span>
+      <input type="checkbox" data-setting="hideDuration" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="toggle">
+      <span class="toggle-text">
+        <span class="toggle-title">コメントを隠す</span>
+        <span class="toggle-note">通常動画・Shorts</span>
+      </span>
+      <input type="checkbox" data-setting="hideComments" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <script src="settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
