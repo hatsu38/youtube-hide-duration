@@ -53,6 +53,12 @@ html.yhd-hide-duration .ytp-tooltip,
 /* 再生終了後・全画面時のおすすめ動画の再生時間 */
 html.yhd-hide-duration .ytp-videowall-still-info-duration,
 html.yhd-hide-duration .ytp-modern-videowall-still-info-duration,
+/* 再生終了後の「次の動画」（自動再生のカウントダウン）の再生時間 */
+html.yhd-hide-duration .ytp-autonav-timestamp,
+/* 終了画面に投稿者が置く動画カードの再生時間 */
+html.yhd-hide-duration .ytp-ce-video-duration,
+/* 一時停止中・埋め込みで出る「その他の動画」の再生時間 */
+html.yhd-hide-duration .ytp-suggestion-duration,
 /* モバイル版プレーヤー */
 html.yhd-hide-duration .ytm-time-display,
 html.yhd-hide-duration .player-controls-bottom .time-display,
