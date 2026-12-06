@@ -1,6 +1,6 @@
 <img src="icons/logo.png" alt="" width="96" height="96" />
 
-# Netabare Guard for YouTube
+# Spoiler Guard for YouTube
 
 [日本語](README.md) | English
 
@@ -8,7 +8,7 @@ A Chrome extension that hides video durations and comments on YouTube.
 It keeps the remaining time, the seek bar, and the comments from spoiling how a video unfolds or ends.
 You can turn hiding durations and hiding comments on or off separately from the toolbar icon.
 
-"Netabare" (ネタバレ) is Japanese for "spoiler". The extension's name in the Chrome Web Store is "ネタバレガード for YouTube".
+In the Chrome Web Store, the extension is listed under its Japanese name, "ネタバレガード for YouTube" ("netabare" means "spoiler" in Japanese).
 
 ## What it hides
 
