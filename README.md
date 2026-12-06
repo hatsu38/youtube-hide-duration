@@ -48,6 +48,24 @@ PC 版（www.youtube.com）とモバイル版（m.youtube.com）の両方が対�
 
 をそれぞれスイッチで切り替えられます。設定は開いている YouTube のタブにすぐ反映され、Chrome の同期設定で保存されます。初期状態はどちらも「隠す」です。
 
+## 開発
+
+拡張機能そのものは依存パッケージを使いません。lint とテストのためだけに Node.js（バージョンは `.node-version`）を使います。
+
+```sh
+npm install
+npx playwright install chromium
+```
+
+| コマンド         | 内容                                                         |
+| ---------------- | ------------------------------------------------------------ |
+| `npm run lint`   | ESLint（JS）・Stylelint（CSS）・Prettier の整形チェック      |
+| `npm run format` | Prettier で JS・CSS・HTML・JSON を整形する                   |
+| `npm test`       | 拡張機能を読み込んだ Chromium で、隠れ方と切り替えを確かめる |
+
+テストは、`www.youtube.com` へのアクセスを YouTube の DOM を真似たテスト用ページ（`tests/fixtures/youtube.html`）に差し替えて動かします。本物の YouTube にはつなぎません。
+`hide.css` にセレクタを足したら、テスト用ページにも当たる要素を足してください。足し忘れるとテストが失敗します。
+
 ## Chrome Web Store への公開
 
 ### はじめて公開するとき
