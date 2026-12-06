@@ -70,9 +70,13 @@ PC 版（www.youtube.com）とモバイル版（m.youtube.com）の両方が対�
 
 ### 更新を出すとき
 
-1. `manifest.json` の `version` を上げる（同じ番号ではアップロードできません）
-2. `./scripts/package.sh` で ZIP を作り直す
-3. ダッシュボードの「パッケージ」から新しい ZIP をアップロードし、審査に出す
+GitHub Actions で自動化しています。準備と手順は [docs/release-setup.md](docs/release-setup.md) にまとめています。
+
+1. `manifest.json` の `version` を上げて PR を出し、マージする（上げ忘れは CI が止めます）
+2. `main` で `v<version>` のタグを push する
+3. Actions が ZIP を作り、ストアにアップロードして審査に出す
+
+手で出す場合は、`./scripts/package.sh` で作った ZIP をダッシュボードの「パッケージ」からアップロードします。
 
 ストア用の画像を作り直すときは `./store/build.sh` を実行します（Google Chrome と ImageMagick が必要です）。
 
@@ -86,6 +90,9 @@ PC 版（www.youtube.com）とモバイル版（m.youtube.com）の両方が対�
 | `popup.html` / `popup.js` | 切り替え用のポップアップ（オプション画面も兼ねる） |
 | `icons/build.sh` | ロゴと各サイズのアイコンを生成する（ImageMagick が必要） |
 | `scripts/package.sh` | ストアにアップロードする ZIP を `dist/` に作る |
+| `scripts/check-version-bump.sh` | 拡張機能を変えたのに `version` が上がっていなければ失敗する（CI で使う） |
+| `scripts/publish.sh` | ZIP をストアにアップロードして審査に出す（Release ワークフローで使う） |
+| `.github/workflows/` | CI（PR での検査）と Release（タグで自動公開） |
 | `store/` | ストアの掲載文（`listing.md`）と、掲載用画像の元 HTML・書き出しスクリプト |
 | `PRIVACY.md` | プライバシーポリシー |
 

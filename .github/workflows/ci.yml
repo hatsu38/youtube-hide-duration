@@ -1,0 +1,46 @@
+# PR と main への push で、拡張機能がストアに出せる状態かを確かめる
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # バージョンの比較で PR のベースブランチを読むため、履歴をすべて取る
+          fetch-depth: 0
+
+      - name: manifest.json が正しい JSON か確かめる
+        run: jq empty manifest.json
+
+      - name: JS の構文を確かめる
+        run: |
+          for file in *.js; do
+            node --check "$file"
+          done
+
+      - name: シェルスクリプトを shellcheck で確かめる
+        run: shellcheck scripts/*.sh store/build.sh icons/build.sh
+
+      - name: 拡張機能を変えた PR で version が上がっているか確かめる
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+        run: ./scripts/check-version-bump.sh "$BASE_REF"
+
+      - name: ストア用の ZIP を作る
+        run: ./scripts/package.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension-zip
+          path: dist/*.zip
+          if-no-files-found: error
