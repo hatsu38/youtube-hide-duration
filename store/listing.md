@@ -5,14 +5,11 @@
 
 ## 名前
 
-今の名前「YouTube 再生時間・コメント非表示」は YouTube が主語に見えるため、商標の扱いで審査に落ちることがあります。
-「〇〇 for YouTube」の形にするのが無難です。名前は `manifest.json` の `name` から読まれます。
+> ネタバレガード for YouTube ― 再生時間・コメントを隠す
 
-候補:
-
-- 再生時間かくし for YouTube
-- Hide Duration for YouTube（ポップアップの見出しと同じ）
-- ネタバレ防止：再生時間・コメント非表示 for YouTube
+ストアに出る名前は `manifest.json` の `name` から読まれます（75 文字まで）。
+YouTube が主語に見える名前は商標の扱いで審査に落ちることがあるため、「〇〇 for YouTube」の形にしています。
+ポップアップの見出しは短く「ネタバレガード」です。
 
 ## 概要（manifest の description、132 文字まで）
 

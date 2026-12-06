@@ -2,7 +2,7 @@
 
 # youtube-hide-duration
 
-YouTube で動画の再生時間とコメント欄を見えなくする Chrome 拡張機能です。
+**ネタバレガード for YouTube** は、YouTube で動画の再生時間とコメント欄を見えなくする Chrome 拡張機能です。
 ツールバーのアイコンから、再生時間とコメントをそれぞれ On/Off できます。
 
 ## 隠すもの
