@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube のテスト用ページ</title>
+  </head>
+  <!--
+    hide.css の各セレクタに当たる要素を並べた、YouTube の DOM の見本。
+    data-test="duration" は再生時間を隠す設定で、data-test="comments" はコメントを隠す設定で隠れるべき要素。
+    data-test="visible" は、どの設定でも隠れてはいけない要素（隠しすぎていないかの確認用）。
+    hide.css にセレクタを足したら、ここにも要素を足す（足し忘れは coverage のテストで分かる）。
+  -->
+  <body>
+    <h1 data-test="visible">動画のタイトル</h1>
+
+    <section>
+      <h2>1. サムネイル上の再生時間・視聴済みバー</h2>
+      <ytd-thumbnail-overlay-time-status-renderer data-test="duration"
+        >12:34</ytd-thumbnail-overlay-time-status-renderer
+      >
+      <yt-thumbnail-overlay-badge-view-model data-test="duration">12:34</yt-thumbnail-overlay-badge-view-model>
+      <yt-thumbnail-bottom-overlay-view-model data-test="duration">12:34</yt-thumbnail-bottom-overlay-view-model>
+      <div class="yt-thumbnail-overlay-badge-view-model" data-test="duration">12:34</div>
+      <ytd-thumbnail-overlay-resume-playback-renderer data-test="duration"
+        >進捗バー</ytd-thumbnail-overlay-resume-playback-renderer
+      >
+      <yt-thumbnail-overlay-progress-bar-view-model data-test="duration"
+        >進捗バー</yt-thumbnail-overlay-progress-bar-view-model
+      >
+      <div id="time-status" data-test="duration">12:34</div>
+      <ytm-thumbnail-overlay-time-status-renderer data-test="duration"
+        >12:34</ytm-thumbnail-overlay-time-status-renderer
+      >
+      <div class="thumbnail-overlay-time-status-renderer" data-test="duration">12:34</div>
+      <ytm-thumbnail-overlay-resume-playback-renderer data-test="duration"
+        >進捗バー</ytm-thumbnail-overlay-resume-playback-renderer
+      >
+    </section>
+
+    <section>
+      <h2>2. サムネにホバーしたときのプレビュー再生</h2>
+      <div class="ytInlinePlayerControlsTimeDisplay" data-test="duration">残り 10:00</div>
+      <yt-inline-player-controls data-test="visible">
+        プレビューの操作
+        <div class="ytInlinePlayerControlsBottomRightControls" data-test="duration">残り 10:00</div>
+      </yt-inline-player-controls>
+    </section>
+
+    <section>
+      <h2>3. プレーヤーの現在時刻・総時間・シークバー</h2>
+      <div class="ytp-time-display" data-test="duration">1:23 / 12:34</div>
+      <div class="ytp-time-wrapper" data-test="duration">1:23 / 12:34</div>
+      <span class="ytp-time-current" data-test="duration">1:23</span>
+      <span class="ytp-time-separator" data-test="duration">/</span>
+      <span class="ytp-time-duration" data-test="duration">12:34</span>
+      <div class="ytp-progress-bar-container" data-test="duration">シークバー</div>
+      <div class="ytp-chrome-bottom" data-test="visible">
+        プレーヤーの操作バー
+        <div class="ytp-progress-bar" data-test="duration">シークバー</div>
+      </div>
+      <div class="ytp-tooltip" data-test="duration">5:00</div>
+      <span class="ytp-videowall-still-info-duration" data-test="duration">8:00</span>
+      <span class="ytp-modern-videowall-still-info-duration" data-test="duration">8:00</span>
+      <span class="ytp-autonav-timestamp" data-test="duration">8:00</span>
+      <span class="ytp-ce-video-duration" data-test="duration">8:00</span>
+      <span class="ytp-suggestion-duration" data-test="duration">8:00</span>
+      <div class="ytm-time-display" data-test="duration">1:23 / 12:34</div>
+      <div class="player-controls-bottom" data-test="visible">
+        モバイルの操作バー
+        <span class="time-display" data-test="duration">1:23 / 12:34</span>
+      </div>
+      <ytm-progress-bar data-test="duration">シークバー</ytm-progress-bar>
+      <div class="ytProgressBarLineHost" data-test="duration">シークバー</div>
+      <div class="ytPlayerProgressBarHost" data-test="duration">シークバー</div>
+      <div id="scrubber" data-test="duration">シークバー</div>
+      <ytd-reel-video-renderer data-test="visible">
+        Shorts の動画
+        <div class="progress-bar" data-test="duration">シークバー</div>
+      </ytd-reel-video-renderer>
+    </section>
+
+    <section>
+      <h2>4. コメント欄</h2>
+      <ytd-comments data-test="comments">コメント</ytd-comments>
+      <div id="comments" data-test="comments">コメント</div>
+      <ytd-item-section-renderer section-identifier="comment-item-section" data-test="comments"
+        >コメント</ytd-item-section-renderer
+      >
+      <ytd-item-section-renderer section-identifier="related-items" data-test="visible"
+        >関連動画</ytd-item-section-renderer
+      >
+      <div id="comments-button" data-test="comments">コメントボタン</div>
+      <ytd-engagement-panel-section-list-renderer target-id="engagement-panel-comments-section" data-test="comments"
+        >コメントパネル</ytd-engagement-panel-section-list-renderer
+      >
+      <ytd-engagement-panel-section-list-renderer
+        target-id="engagement-panel-structured-description"
+        data-test="visible"
+        >概要欄パネル</ytd-engagement-panel-section-list-renderer
+      >
+      <ytm-comment-section-renderer data-test="comments">コメント</ytm-comment-section-renderer>
+      <ytm-comments-entry-point-header-renderer data-test="comments">コメント</ytm-comments-entry-point-header-renderer>
+      <ytm-item-section-renderer section-identifier="comments-entry-point" data-test="comments"
+        >コメント</ytm-item-section-renderer
+      >
+    </section>
+  </body>
+</html>
