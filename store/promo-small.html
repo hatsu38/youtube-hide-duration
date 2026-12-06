@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>promo-small</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 440px;
+        height: 280px;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #ff0033;
+        color: #ffffff;
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+        text-align: center;
+      }
+
+      /* ロゴの赤い角丸の上に白い縁を足して、同じ赤の背景から浮かせる */
+      img {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      p {
+        margin: 0;
+        font-size: 15px;
+        opacity: 0.92;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="../icons/logo.png" alt="" />
+    <h1>再生時間とコメントを隠す</h1>
+    <p>ネタバレなしで、最後まで。</p>
+  </body>
+</html>
